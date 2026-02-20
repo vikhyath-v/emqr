@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ===== Light Theme (Default) ===== */
+:root {
+  --c-surface: #faf8f4;
+  --c-surface-alt: #f0ebe2;
+  --c-card: #ffffff;
+  --c-edge: #d0c5b4;
+  --c-fg: #1a1510;
+  --c-fg-sec: #3d3428;
+  --c-fg-dim: #6b5f50;
+  --c-accent-text: #1d5bbf;
+  --c-accent-soft: #edf4ff;
+  --c-input-bg: #ffffff;
+  --c-input-edge: #c4b8a4;
+  --c-focus-ring: rgba(29, 91, 191, 0.18);
+  --c-alert-bg: #fef2f2;
+  --c-alert-edge: #fca5a5;
+}
+
+/* ===== Dark Theme ===== */
+.dark {
+  --c-surface: #0f0d0b;
+  --c-surface-alt: #1c1916;
+  --c-card: #1c1916;
+  --c-edge: #332c25;
+  --c-fg: #f5f0e8;
+  --c-fg-sec: #c8b89e;
+  --c-fg-dim: #8a7b6a;
+  --c-accent-text: #60a5fa;
+  --c-accent-soft: #172554;
+  --c-input-bg: #1c1916;
+  --c-input-edge: #332c25;
+  --c-focus-ring: rgba(96, 165, 250, 0.2);
+  --c-alert-bg: rgba(127, 29, 29, 0.25);
+  --c-alert-edge: rgba(127, 29, 29, 0.3);
+}
+
+/* ===== Tailwind Theme Tokens ===== */
+@theme {
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surface-alt);
+  --color-card: var(--c-card);
+  --color-edge: var(--c-edge);
+  --color-fg: var(--c-fg);
+  --color-fg-sec: var(--c-fg-sec);
+  --color-fg-dim: var(--c-fg-dim);
+  --color-accent-text: var(--c-accent-text);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-input-bg: var(--c-input-bg);
+  --color-input-edge: var(--c-input-edge);
+  --color-alert-bg: var(--c-alert-bg);
+  --color-alert-edge: var(--c-alert-edge);
+}
+
+/* ===== Base Styles ===== */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--c-surface);
+    color: var(--c-fg);
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: var(--c-focus-ring);
+    color: var(--c-fg);
+  }
+}
+
+/* ===== Form Controls ===== */
+@layer components {
+  .form-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--c-fg-sec);
+    margin-bottom: 0.375rem;
+    letter-spacing: 0.01em;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--c-input-edge);
+    background-color: var(--c-input-bg);
+    color: var(--c-fg);
+    font-size: 0.875rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+  }
+
+  .form-input::placeholder {
+    color: var(--c-fg-dim);
+  }
+
+  .form-input:focus {
+    border-color: var(--c-accent-text);
+    box-shadow: 0 0 0 2px var(--c-focus-ring);
+  }
+
+  .form-input option {
+    background-color: var(--c-input-bg);
+    color: var(--c-fg);
+  }
+}
+
+/* ===== Animations ===== */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out both;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Print ===== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
